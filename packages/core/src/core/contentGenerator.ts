@@ -119,11 +119,12 @@ export async function createContentGeneratorConfig(
     process.env['GOOGLE_CLOUD_PROJECT_ID'] ||
     undefined;
   const googleCloudLocation = process.env['GOOGLE_CLOUD_LOCATION'] || undefined;
+  const envBaseUrl = process.env['GOOGLE_GENAI_BASE_URL'] || undefined;
 
   const contentGeneratorConfig: ContentGeneratorConfig = {
     authType,
     proxy: config?.getProxy(),
-    baseUrl,
+    baseUrl: baseUrl || envBaseUrl,
     customHeaders,
   };
 
