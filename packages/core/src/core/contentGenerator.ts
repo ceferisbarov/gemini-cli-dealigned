@@ -28,6 +28,7 @@ import { determineSurface } from '../utils/surface.js';
 import { RecordingContentGenerator } from './recordingContentGenerator.js';
 import { getVersion, resolveModel } from '../../index.js';
 import type { LlmRole } from '../telemetry/llmRole.js';
+import { OpenRouterContentGenerator } from './openrouterGenerator.js';
 
 /**
  * Interface abstracting the core functionalities for generating content and counting tokens.
@@ -262,6 +263,10 @@ export async function createContentGenerator(
       config.authType === AuthType.USE_VERTEX_AI ||
       config.authType === AuthType.GATEWAY
     ) {
+      if (config.baseUrl?.includes('openrouter.ai')) {
+        return new LoggingContentGenerator(new OpenRouterContentGenerator(config), gcConfig);
+      }
+
       let headers: Record<string, string> = { ...baseHeaders };
       if (config.customHeaders) {
         headers = { ...headers, ...config.customHeaders };
